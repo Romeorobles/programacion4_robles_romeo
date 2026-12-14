@@ -29,6 +29,7 @@ import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Send
 import androidx.compose.material.icons.filled.Sensors
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.SportsSoccer
 import androidx.compose.material.icons.filled.VerifiedUser
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -49,6 +50,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import com.ute.techdash.MainActivityCicloVida
+import com.ute.techdash.MpMainActivityCicloVida
 
 private data class Destino(
     val ruta: String,
@@ -83,7 +85,22 @@ fun PantallaDashboard(navController: NavController) {
         Destino("notificaciones",     "Notificaciones", "Locales con canales",       Icons.Default.Notifications),
         Destino("config_fcm",         "Push FCM",      "Token y topics",             Icons.Default.Send),
         // ── Página 21 ──
-        Destino("streaming",          "Streaming",     "Video y audio online",       Icons.Default.PlayCircle)
+        Destino("streaming",          "Streaming",     "Video y audio online",       Icons.Default.PlayCircle),
+        // ── mp LigaPro ──
+        Destino("mp_ciclo_vida",         "mp Partido",       "Ciclo de vida (LigaPro)",  Icons.Default.SportsSoccer),
+        Destino("mp_permiso_camara",     "mp Alineación",    "Permiso de cámara",        Icons.Default.SportsSoccer),
+        Destino("mp_permisos_multiples", "mp Hincha",        "Permisos del hincha",      Icons.Default.SportsSoccer),
+        Destino("mp_permisos",           "mp Bienvenida",    "Entrar al estadio",        Icons.Default.SportsSoccer),
+        Destino("mp_multimedia",         "mp Álbum",         "Fotos y jugadas",          Icons.Default.SportsSoccer),
+        Destino("mp_gps",                "mp Estadio",       "Estadio más cercano",      Icons.Default.SportsSoccer),
+        Destino("mp_sensores",           "mp Hinchada",      "Sacude y grita el gol",    Icons.Default.SportsSoccer),
+        Destino("mp_hardware",           "mp En vivo",       "Red, hinchada, luz",       Icons.Default.SportsSoccer),
+        Destino("mp_menu",               "mp Menú",          "Menú LigaPro",             Icons.Default.SportsSoccer),
+        Destino("mp_ajustes",            "mp Perfil",        "Perfil con DataStore",     Icons.Default.SportsSoccer),
+        Destino("mp_partidos",           "mp Calendario",    "Partidos con Room",        Icons.Default.SportsSoccer),
+        Destino("mp_notificaciones",     "mp Avisos",        "Goles y alineación",       Icons.Default.SportsSoccer),
+        Destino("mp_config_fcm",         "mp Seguir",        "Topics por equipo",        Icons.Default.SportsSoccer),
+        Destino("mp_streaming",          "mp LigaPro Play",  "Resúmenes y radio",        Icons.Default.SportsSoccer)
     )
 
     Scaffold(
@@ -143,6 +160,8 @@ fun PantallaDashboard(navController: NavController) {
                             // El ciclo de vida se observa en su propia Activity (página 16)
                             if (d.ruta == "ciclo_vida")
                                 context.startActivity(Intent(context, MainActivityCicloVida::class.java))
+                            else if (d.ruta == "mp_ciclo_vida")
+                                context.startActivity(Intent(context, MpMainActivityCicloVida::class.java))
                             else
                                 navController.navigate(d.ruta)
                         },

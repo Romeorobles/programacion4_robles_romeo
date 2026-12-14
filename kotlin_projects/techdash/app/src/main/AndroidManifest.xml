@@ -64,6 +64,12 @@
             android:exported="false"
             android:theme="@style/Theme.TechDash" />
 
+        <!-- mp página 16 — Ciclo de vida de un partido de la LigaPro -->
+        <activity
+            android:name=".MpMainActivityCicloVida"
+            android:exported="false"
+            android:theme="@style/Theme.TechDash" />
+
         <!-- Página 17 — FileProvider para compartir URIs de archivos privados -->
         <provider
             android:name="androidx.core.content.FileProvider"
@@ -78,6 +84,11 @@
         <!-- Página 20 — Receptor para acciones de notificación -->
         <receiver
             android:name=".notificaciones.AccionesNotificacionReceiver"
+            android:exported="false" />
+
+        <!-- mp página 20 — Botones de la notificación del partido -->
+        <receiver
+            android:name=".notificaciones.MpAccionesPartidoReceiver"
             android:exported="false" />
 
         <!-- Página 20 — Servicio de Firebase Cloud Messaging -->

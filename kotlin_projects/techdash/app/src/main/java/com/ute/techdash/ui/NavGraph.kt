@@ -31,6 +31,19 @@ import com.ute.techdash.ui.permisos.PantallaConPermiso
 import com.ute.techdash.ui.permisos.PantallaPermisos
 import com.ute.techdash.ui.permisos.SolicitarPermisosMultiples
 import com.ute.techdash.ui.tareas.PantallaTareas
+import com.ute.techdash.ui.ajustes.MpPantallaAjustes
+import com.ute.techdash.ui.hardware.MpDashboardHardware
+import com.ute.techdash.ui.hardware.MpPantallaMenu
+import com.ute.techdash.ui.hardware.gps.MpPantallaGPS
+import com.ute.techdash.ui.hardware.sensores.MpPantallaSensores
+import com.ute.techdash.ui.media.MpPantallaStreaming
+import com.ute.techdash.ui.multimedia.MpPantallaMultimedia
+import com.ute.techdash.ui.notificaciones.MpPantallaConfigFCM
+import com.ute.techdash.ui.notificaciones.MpPantallaNotificacionesLocales
+import com.ute.techdash.ui.permisos.MpPantallaConPermiso
+import com.ute.techdash.ui.permisos.MpPantallaPermisos
+import com.ute.techdash.ui.permisos.MpSolicitarPermisosMultiples
+import com.ute.techdash.ui.tareas.MpPantallaPartidos
 
 @Composable
 fun TechDashNavGraph() {
@@ -81,5 +94,20 @@ fun TechDashNavGraph() {
 
         // ── Página 21 — streaming ──
         composable("streaming") { PantallaStreaming() }
+
+        // ── mp (LigaPro) ──
+        composable("mp_permiso_camara")     { MpPantallaConPermiso() }
+        composable("mp_permisos_multiples") { MpSolicitarPermisosMultiples() }
+        composable("mp_permisos")           { MpPantallaPermisos(onEntrarAlEstadio = { navController.navigate("mp_menu") }) }
+        composable("mp_multimedia")         { MpPantallaMultimedia() }
+        composable("mp_gps")                { MpPantallaGPS() }
+        composable("mp_sensores")           { MpPantallaSensores() }
+        composable("mp_hardware")           { MpDashboardHardware() }
+        composable("mp_menu")               { MpPantallaMenu(navController) }
+        composable("mp_ajustes")            { MpPantallaAjustes() }
+        composable("mp_partidos")           { MpPantallaPartidos() }
+        composable("mp_notificaciones")     { MpPantallaNotificacionesLocales() }
+        composable("mp_config_fcm")         { MpPantallaConfigFCM() }
+        composable("mp_streaming")          { MpPantallaStreaming() }
     }
 }
