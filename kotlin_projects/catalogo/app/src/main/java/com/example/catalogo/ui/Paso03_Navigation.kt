@@ -153,13 +153,9 @@ fun Paso03_NavigationScreen() {
                 arguments = listOf(
                     navArgument("id") { type = NavType.IntType }
                 )
-            ) { backStackEntry ->
-                // Extraemos el argumento del back stack
-                val id = backStackEntry.arguments?.getInt("id") ?: return@composable
-                DetalleProductoSimple(
-                    productoId = id,
-                    onVolver   = { navController.popBackStack() }
-                )
+            ) {
+                // Paso 4: Navigation pasa el SavedStateHandle al DetalleViewModel
+                PantallaDetalle(onVolver = { navController.popBackStack() })
             }
 
             // ── Ruta: categorías ───────────────────────────────────────────

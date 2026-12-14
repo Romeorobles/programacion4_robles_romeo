@@ -17,6 +17,10 @@ class MainActivity : ComponentActivity() {
                 // Paso02_UiStateScreen()
                 Paso03_NavigationScreen()   // ← paso activo
                 // Paso04_DetalleScreen()  ← solo para preview, la nav lo llama
+                // MP LigaPro:
+                // MpPaso01_ViewModelScreen()
+                // MpPaso02_UiStateScreen()
+                // MpPaso03_NavigationScreen()   ← el detalle (MP Paso 4) se abre desde la tabla
                 // Paso05_RetrofitScreen()
                 // Paso06_CompletoScreen()
             }

@@ -52,7 +52,10 @@ fun TodosLosEjercicios() {
     val ejercicios = listOf(
         "Promedio", "Conteo", "Conteo botón", "FizzBuzz", "Trapecio", "Compra",
         "Paso 01", "Card básica", "Paso 02", "Lazy básico", "Paso 03",
-        "Scaffold básico", "Paso 04", "NavBar básica", "Paso 05", "Dialog básico", "Paso 06"
+        "Scaffold básico", "Paso 04", "NavBar básica", "Paso 05", "Dialog básico", "Paso 06",
+        "MP Promedio", "MP Local/Visita", "MP Puntos", "MP Minuto", "MP Cancha", "MP Entradas",
+        "MP Paso 01", "MP Card", "MP Paso 02", "MP Lazy", "MP Paso 03",
+        "MP Scaffold", "MP Paso 04", "MP NavBar", "MP Paso 05", "MP Dialog", "MP Paso 06"
     )
     var seleccionado by rememberSaveable { mutableIntStateOf(0) }
 
@@ -85,6 +88,23 @@ fun TodosLosEjercicios() {
                 14 -> Paso05_NavBarScreen()
                 15 -> EjercicioBasicoDialog()
                 16 -> Paso06_DialogosScreen()
+                17 -> MpEjercicioBasicoTextField()
+                18 -> MpEjercicioBasicoTextFieldConteo()
+                19 -> MpConteoConBoton()
+                20 -> MpEjercicioBasicoTextFieldFizzBuzz()
+                21 -> MpEjercicioTrapecio()
+                22 -> MpCalculadoraCompra()
+                23 -> MpPaso01_TextFieldScreen()
+                24 -> MpEjercicioBasicoCardScreen()
+                25 -> MpPaso02_CardScreen()
+                26 -> MpEjercicioBasicoLazyColumn()
+                27 -> MpPaso03_LazyColumnScreen()
+                28 -> MpEjercicioBasicoScaffold()
+                29 -> MpPaso04_ScaffoldScreen()
+                30 -> MpEjercicioBasicoNavigationBar()
+                31 -> MpPaso05_NavBarScreen()
+                32 -> MpEjercicioBasicoDialog()
+                33 -> MpPaso06_DialogosScreen()
             }
         }
     }
