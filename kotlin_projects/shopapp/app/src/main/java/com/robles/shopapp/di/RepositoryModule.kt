@@ -1,7 +1,9 @@
 // di/RepositoryModule.kt
 package com.robles.shopapp.di
 
+import com.robles.shopapp.data.repository.AuthRepositoryImpl
 import com.robles.shopapp.data.repository.CategoryRepositoryImpl
+import com.robles.shopapp.domain.repository.AuthRepository
 import com.robles.shopapp.domain.repository.CategoryRepository
 import dagger.Binds
 import dagger.Module
@@ -14,9 +16,8 @@ import javax.inject.Singleton
 abstract class RepositoryModule {
 
     @Binds @Singleton
-    abstract fun bindCategoryRepository(
-        impl: CategoryRepositoryImpl,
-    ): CategoryRepository
+    abstract fun bindAuthRepository(impl: AuthRepositoryImpl): AuthRepository
 
-    // Los demás repositorios se añaden en los módulos siguientes
+    @Binds @Singleton
+    abstract fun bindCategoryRepository(impl: CategoryRepositoryImpl): CategoryRepository
 }
