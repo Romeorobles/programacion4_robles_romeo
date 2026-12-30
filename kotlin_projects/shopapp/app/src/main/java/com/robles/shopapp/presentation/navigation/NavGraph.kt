@@ -23,6 +23,9 @@ import com.robles.shopapp.presentation.ui.uipublic.catalog.CatalogScreen
 import com.robles.shopapp.presentation.ui.uipublic.home.HomeScreen
 import com.robles.shopapp.presentation.ui.uipublic.product.ProductDetailScreen
 import com.robles.shopapp.presentation.ui.uipublic.cart.CartBottomSheet
+import com.robles.shopapp.presentation.ui.client.orders.OrdersScreen
+import com.robles.shopapp.presentation.ui.client.orders.OrderDetailScreen
+import com.robles.shopapp.presentation.ui.client.profile.ProfileScreen
 import com.robles.shopapp.presentation.viewmodel.AuthViewModel
 import com.robles.shopapp.presentation.viewmodel.CartViewModel
 import com.robles.shopapp.theme.Surface
@@ -69,13 +72,13 @@ fun NavGraph(
                 BottomNavBar(
                     navController = navController,
                     cartCount     = cartCount,
-                    onCartClick   = { showCart = true },
+                    onCartClick   = { showCart = true }, // 🔥 clave
                 )
             }
         },
     ) { innerPadding ->
 
-        // ── BottomSheet del carrito ───────────────────────────
+        // 🔥 BottomSheet del carrito
         if (showCart) {
             CartBottomSheet(
                 cartViewModel   = cartViewModel,
@@ -157,40 +160,43 @@ fun NavGraph(
             // ── PEDIDOS ────────────────────────────
             composable(Screen.Orders.route) {
                 if (!isAuthenticated) {
-                    navController.navigate(Screen.Login.route) {
-                        popUpTo(Screen.Home.route)
+                    LaunchedEffect(Unit) {
+                        navController.navigate(Screen.Login.route) { popUpTo(Screen.Home.route) }
                     }
                 } else {
-                    ScreenWithLogout(
-                        title = "Mis pedidos — M6",
-                        onLogout = {
-                            authViewModel.logout()
-                            navController.navigate(Screen.Login.route) {
-                                popUpTo(0) { inclusive = true }
-                            }
-                        }
+                    OrdersScreen(
+                        onOrderClick = { id -> navController.navigate("orders/$id") },
                     )
                 }
+            }
+
+            // ── DETALLE PEDIDO ─────────────────────
+            composable(
+                route     = Screen.OrderDetail().route,
+                arguments = listOf(navArgument("id") { type = NavType.IntType }),
+            ) { backStackEntry ->
+                val id = backStackEntry.arguments?.getInt("id") ?: return@composable
+                OrderDetailScreen(
+                    orderId = id,
+                    onBack  = { navController.popBackStack() },
+                )
             }
 
             // ── PERFIL ─────────────────────────────
             composable(Screen.Profile.route) {
                 if (!isAuthenticated) {
-                    navController.navigate(Screen.Login.route) {
-                        popUpTo(Screen.Home.route)
+                    LaunchedEffect(Unit) {
+                        navController.navigate(Screen.Login.route) { popUpTo(Screen.Home.route) }
                     }
                 } else {
-                    ScreenWithLogout(
-                        title = "Mi perfil — M6",
-                        onLogout = {
-                            authViewModel.logout()
+                    ProfileScreen(
+                        authViewModel = authViewModel,
+                        onLogout      = {
                             navController.navigate(Screen.Login.route) {
                                 popUpTo(0) { inclusive = true }
                             }
-                        }
-                    ) {
-                        LoadingScreen("Mi perfil — M6")
-                    }
+                        },
+                    )
                 }
             }
 
@@ -202,7 +208,7 @@ fun NavGraph(
                     }
                 } else {
                     ScreenWithLogout(
-                        title = "Admin Dashboard — M8",
+                        title = "Admin Dashboard — M7",
                         onLogout = {
                             authViewModel.logout()
                             navController.navigate(Screen.Login.route) {
