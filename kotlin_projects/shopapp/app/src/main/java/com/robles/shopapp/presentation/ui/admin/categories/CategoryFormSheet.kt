@@ -61,6 +61,7 @@ fun CategoryFormSheet(
     val canSave   = name.length >= 2 && slug.isNotEmpty() && !nameError && !slugError && !isSaving
 
     ModalBottomSheet(
+        sheetState       = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         onDismissRequest = { if (!isSaving) onDismiss() },
         containerColor   = Surface,
         dragHandle       = {

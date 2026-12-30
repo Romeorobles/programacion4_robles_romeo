@@ -53,6 +53,7 @@ fun ProductFormSheet(
     }
 
     ModalBottomSheet(
+        sheetState       = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         onDismissRequest = { if (!isSaving) onDismiss() },
         containerColor   = Surface,
     ) {

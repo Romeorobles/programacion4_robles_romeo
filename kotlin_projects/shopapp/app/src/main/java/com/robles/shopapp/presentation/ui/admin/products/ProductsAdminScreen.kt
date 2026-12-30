@@ -354,21 +354,21 @@ private fun ProductAdminCard(
                 Row {
                     IconButton(onClick = onRestock, modifier = Modifier.size(32.dp)) {
                         Icon(
-                            Icons.Default.Inventory, null,
+                            Icons.Default.Inventory, "Reponer stock",
                             tint     = Accent,
                             modifier = Modifier.size(18.dp),
                         )
                     }
                     IconButton(onClick = onEdit, modifier = Modifier.size(32.dp)) {
                         Icon(
-                            Icons.Default.Edit, null,
+                            Icons.Default.Edit, "Editar",
                             tint     = TextSecondary,
                             modifier = Modifier.size(18.dp),
                         )
                     }
                     IconButton(onClick = onDelete, modifier = Modifier.size(32.dp)) {
                         Icon(
-                            Icons.Default.Delete, null,
+                            Icons.Default.Delete, "Eliminar",
                             tint     = Error,
                             modifier = Modifier.size(18.dp),
                         )
