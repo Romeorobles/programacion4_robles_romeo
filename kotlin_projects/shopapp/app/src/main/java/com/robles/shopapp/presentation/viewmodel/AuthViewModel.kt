@@ -95,10 +95,12 @@ class AuthViewModel @Inject constructor(
 
     // ── Logout ────────────────────────────────────────────────
     fun logout() {
+        // Antes de esperar al servidor: si queda en Success, LoginScreen cree
+        // que se acaba de iniciar sesión y vuelve a entrar al panel
+        _uiState.value = AuthUiState.Idle
         viewModelScope.launch {
             authRepository.logout()
             _currentUser.value = null
-            _uiState.value     = AuthUiState.Idle
         }
     }
 

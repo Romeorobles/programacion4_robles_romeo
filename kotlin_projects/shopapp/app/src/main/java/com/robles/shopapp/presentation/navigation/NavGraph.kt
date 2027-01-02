@@ -39,10 +39,11 @@ fun NavGraph(
 ) {
     val navController     = rememberNavController()
     val isCheckingSession by authViewModel.isCheckingSession.collectAsState()
-    val isAuthenticated   by authViewModel.isAuthenticated.collectAsState()
-    val isStaff           by authViewModel.isStaff.collectAsState()
     val cartCount         by cartViewModel.totalItems.collectAsState()
     val currentUser       by authViewModel.currentUser.collectAsState()
+    // Los dos salen del mismo dato para que cambien a la vez al cerrar sesión
+    val isAuthenticated   = currentUser != null
+    val isStaff           = currentUser?.isStaff == true
 
     var showCart         by remember { mutableStateOf(false) }
     var confirmedOrderId by remember { mutableStateOf<Int?>(null) }
@@ -57,6 +58,9 @@ fun NavGraph(
         isStaff          -> Screen.AdminDashboard.route
         else             -> Screen.Home.route
     }
+
+    // A dónde va quien abre una ruta del panel sin ser staff
+    val noStaffRoute = if (isAuthenticated) Screen.Home.route else Screen.Login.route
 
     val navBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute      = navBackStackEntry?.destination?.route
@@ -211,7 +215,7 @@ fun NavGraph(
             composable(Screen.AdminDashboard.route) {
                 if (!isStaff) {
                     LaunchedEffect(Unit) {
-                        navController.navigate(Screen.Home.route) { popUpTo(0) }
+                        navController.navigate(noStaffRoute) { popUpTo(0) }
                     }
                     return@composable
                 }
@@ -246,7 +250,7 @@ fun NavGraph(
             composable("admin/categories") {
                 if (!isStaff) {
                     LaunchedEffect(Unit) {
-                        navController.navigate(Screen.Home.route) { popUpTo(0) }
+                        navController.navigate(noStaffRoute) { popUpTo(0) }
                     }
                     return@composable
                 }
@@ -276,7 +280,7 @@ fun NavGraph(
             composable("admin/products") {
                 if (!isStaff) {
                     LaunchedEffect(Unit) {
-                        navController.navigate(Screen.Home.route) { popUpTo(0) }
+                        navController.navigate(noStaffRoute) { popUpTo(0) }
                     }
                     return@composable
                 }
@@ -306,7 +310,7 @@ fun NavGraph(
             composable("admin/orders") {
                 if (!isStaff) {
                     LaunchedEffect(Unit) {
-                        navController.navigate(Screen.Home.route) { popUpTo(0) }
+                        navController.navigate(noStaffRoute) { popUpTo(0) }
                     }
                     return@composable
                 }
@@ -348,7 +352,7 @@ fun NavGraph(
 
                 if (!isStaff) {
                     LaunchedEffect(Unit) {
-                        navController.navigate(Screen.Home.route) { popUpTo(0) }
+                        navController.navigate(noStaffRoute) { popUpTo(0) }
                     }
                     return@composable
                 }
@@ -390,7 +394,7 @@ fun NavGraph(
             composable("admin/users") {
                 if (!isStaff) {
                     LaunchedEffect(Unit) {
-                        navController.navigate(Screen.Home.route) { popUpTo(0) }
+                        navController.navigate(noStaffRoute) { popUpTo(0) }
                     }
                     return@composable
                 }
