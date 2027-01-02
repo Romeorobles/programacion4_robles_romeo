@@ -17,6 +17,7 @@ import com.robles.shopapp.presentation.ui.admin.categories.CategoriesAdminScreen
 import com.robles.shopapp.presentation.ui.admin.orders.OrderAdminDetailScreen
 import com.robles.shopapp.presentation.ui.admin.orders.OrdersAdminScreen
 import com.robles.shopapp.presentation.ui.admin.products.ProductsAdminScreen
+import com.robles.shopapp.presentation.ui.admin.users.UsersAdminScreen
 import com.robles.shopapp.presentation.ui.auth.LoginScreen
 import com.robles.shopapp.presentation.ui.auth.RegisterScreen
 import com.robles.shopapp.presentation.ui.client.orders.OrderDetailScreen
@@ -30,7 +31,6 @@ import com.robles.shopapp.presentation.viewmodel.AuthViewModel
 import com.robles.shopapp.presentation.viewmodel.CartViewModel
 import com.robles.shopapp.presentation.viewmodel.OrdersAdminViewModel
 import com.robles.shopapp.theme.Surface
-import com.robles.shopapp.theme.TextSecondary
 
 @Composable
 fun NavGraph(
@@ -386,39 +386,32 @@ fun NavGraph(
                 }
             }
 
-            // ── PLACEHOLDERS (M11+) ─────────────────────────────
-            listOf(
-                "admin/users"  to "Usuarios",
-            ).forEach { (route, title) ->
-                composable(route) {
-                    if (!isStaff) {
-                        LaunchedEffect(Unit) {
-                            navController.navigate(Screen.Home.route) { popUpTo(0) }
-                        }
-                        return@composable
+            // ── ADMIN USUARIOS ──────────────────────────────────
+            composable("admin/users") {
+                if (!isStaff) {
+                    LaunchedEffect(Unit) {
+                        navController.navigate(Screen.Home.route) { popUpTo(0) }
                     }
+                    return@composable
+                }
 
-                    AdminScaffold(
-                        currentRoute = route,
-                        user         = currentUser,
-                        title        = title,
-                        onNavClick   = { r -> navController.navigate(r) { launchSingleTop = true } },
-                        onStoreClick = { navController.navigate(Screen.Home.route) },
-                        onLogout     = {
-                            authViewModel.logout()
-                            navController.navigate(Screen.Login.route) {
-                                popUpTo(0) { inclusive = true }
-                            }
-                        },
-                    ) { padding ->
-                        Box(
-                            modifier         = Modifier
-                                .fillMaxSize()
-                                .padding(padding),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Text("$title — próximo módulo", color = TextSecondary)
+                AdminScaffold(
+                    currentRoute = "admin/users",
+                    user         = currentUser,
+                    title        = "Usuarios",
+                    onNavClick   = { route ->
+                        navController.navigate(route) { launchSingleTop = true }
+                    },
+                    onStoreClick = { navController.navigate(Screen.Home.route) },
+                    onLogout     = {
+                        authViewModel.logout()
+                        navController.navigate(Screen.Login.route) {
+                            popUpTo(0) { inclusive = true }
                         }
+                    },
+                ) { padding ->
+                    Box(modifier = Modifier.padding(padding)) {
+                        UsersAdminScreen(currentUserId = currentUser?.id)
                     }
                 }
             }
